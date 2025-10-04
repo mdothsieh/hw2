@@ -15,16 +15,30 @@ std::string convToLower(std::string src)
     to a set of words based on the criteria given in the assignment **/
 std::set<std::string> parseStringToWords(string rawWords)
 {
+    set<string> keyword;
+    string current_word = "";
+    rawWords = convToLower(rawWords);
 
-
-
-
-
-
-
-
-
-
+    //loops through each character in the string
+    for(size_t i = 0; i < rawWords.length(); i++){
+        char c = rawWords[i];
+        //check if character is letter or number
+        if((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')){
+            current_word += c;
+        }
+        else{
+            // check if need space
+            if(current_word.length() >= 2){
+                keyword.insert(current_word);
+            }
+            current_word = ""; // start new word
+        }
+    }
+    //check last word
+    if(current_word.length() >= 2){
+        keyword.insert(current_word);
+    }
+    return keyword;
 }
 
 /**************************************************

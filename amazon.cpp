@@ -9,6 +9,7 @@
 #include "db_parser.h"
 #include "product_parser.h"
 #include "util.h"
+#include "mydatastore.h" // added the mydatastore.h file  
 
 using namespace std;
 struct ProdNameSorter {
@@ -29,7 +30,7 @@ int main(int argc, char* argv[])
      * Declare your derived DataStore object here replacing
      *  DataStore type to your derived type
      ****************/
-    DataStore ds;
+    MyDataStore ds;
 
 
 
@@ -101,8 +102,36 @@ int main(int argc, char* argv[])
             }
 	    /* Add support for other commands here */
 
-
-
+            else if ( cmd == "ADD" ) {
+                string username;
+                int hit_index;
+                if(ss >> username >> hit_index) {
+                    // Convert from 1 to 0 index
+                    if(hit_index >= 1 && hit_index <= (int)hits.size()) {
+                        ds.addToCart(username, hits[hit_index-1]);
+                    } else {
+                        cout << "Invalid request" << endl;
+                    }
+                } else {
+                    cout << "Invalid request" << endl;
+                }
+            }
+            else if ( cmd == "VIEWCART" ) {
+                string username;
+                if(ss >> username) {
+                    ds.viewCart(username);
+                } else {
+                    cout << "Invalid username" << endl;
+                }
+            }
+            else if ( cmd == "BUYCART" ) {
+                string username;
+                if(ss >> username) {
+                    ds.buyCart(username);
+                } else {
+                    cout << "Invalid username" << endl;
+                }
+            }
 
             else {
                 cout << "Unknown command" << endl;
