@@ -248,5 +248,5 @@ std::string ProductMovieParser::categoryID()
 Product* ProductMovieParser::makeProduct()
 {
     //new movie with movie data
-    return new Movie(prodName_, price_, qty_, genre_, rating_);
+  return new Movie(prodName_, price_, qty_, genre_, rating_);
 }

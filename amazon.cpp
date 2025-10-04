@@ -13,25 +13,25 @@
 
 using namespace std;
 struct ProdNameSorter {
-    bool operator()(Product* p1, Product* p2) {
-        return (p1->getName() < p2->getName());
-    }
+  bool operator()(Product* p1, Product* p2) {
+      return (p1->getName() < p2->getName());
+  }
 };
 void displayProducts(vector<Product*>& hits);
 
 int main(int argc, char* argv[])
 {
-    if(argc < 2) {
-        cerr << "Please specify a database file" << endl;
-        return 1;
-    }
+  if(argc < 2) {
+    cerr << "Please specify a database file" << endl;
+    return 1;
+  }
 
     /****************
      * Declare your derived DataStore object here replacing
      *  DataStore type to your derived type
      ****************/
     MyDataStore ds;
-
+    
 
 
     // Instantiate the individual section and product parsers we want
@@ -103,38 +103,38 @@ int main(int argc, char* argv[])
 	    /* Add support for other commands here */
 
             else if ( cmd == "ADD" ) {
-                string username;
-                int hit_index;
-                if(ss >> username >> hit_index) {
-                    // Convert from 1 to 0 index
-                    if(hit_index >= 1 && hit_index <= (int)hits.size()) {
-                        ds.addToCart(username, hits[hit_index-1]);
-                    } else {
-                        cout << "Invalid request" << endl;
-                    }
+              string username;
+              int hit_index;
+              if(ss >> username >> hit_index) {
+                  // Convert from 1 to 0 index
+                if(hit_index >= 1 && hit_index <= (int)hits.size()) {
+                  ds.addToCart(username, hits[hit_index-1]);
                 } else {
-                    cout << "Invalid request" << endl;
+                  cout << "Invalid request" << endl;
                 }
+              } else {
+                cout << "Invalid request" << endl;
+              }
             }
             else if ( cmd == "VIEWCART" ) {
-                string username;
-                if(ss >> username) {
-                    ds.viewCart(username);
-                } else {
-                    cout << "Invalid username" << endl;
-                }
+              string username;
+              if(ss >> username) {
+                ds.viewCart(username);
+              } else {
+                cout << "Invalid username" << endl;
+              }
             }
             else if ( cmd == "BUYCART" ) {
-                string username;
-                if(ss >> username) {
-                    ds.buyCart(username);
-                } else {
-                    cout << "Invalid username" << endl;
-                }
+              string username;
+              if(ss >> username) {
+                ds.buyCart(username);
+              } else {
+                cout << "Invalid username" << endl;
+              }
             }
 
             else {
-                cout << "Unknown command" << endl;
+              cout << "Unknown command" << endl;
             }
         }
 
@@ -144,16 +144,16 @@ int main(int argc, char* argv[])
 
 void displayProducts(vector<Product*>& hits)
 {
-    int resultNo = 1;
-    if (hits.begin() == hits.end()) {
-    	cout << "No results found!" << endl;
-    	return;
-    }
-    std::sort(hits.begin(), hits.end(), ProdNameSorter());
-    for(vector<Product*>::iterator it = hits.begin(); it != hits.end(); ++it) {
-        cout << "Hit " << setw(3) << resultNo << endl;
-        cout << (*it)->displayString() << endl;
-        cout << endl;
-        resultNo++;
-    }
+  int resultNo = 1;
+  if (hits.begin() == hits.end()) {
+    cout << "No results found!" << endl;
+    return;
+  }
+  std::sort(hits.begin(), hits.end(), ProdNameSorter());
+  for(vector<Product*>::iterator it = hits.begin(); it != hits.end(); ++it) {
+    cout << "Hit " << setw(3) << resultNo << endl;
+    cout << (*it)->displayString() << endl;
+    cout << endl;
+    resultNo++;
+  }
 }
